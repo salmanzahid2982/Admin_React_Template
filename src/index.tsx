@@ -1,19 +1,31 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { AuthProvider } from "./app/modules/auth/components/core/Auth";
+import { BrowserRouter } from "react-router-dom";
+import AppRoutes from "./app/routing/AppRoutes";
+import Toster from "./app/utlis/toaster";
+import { createRoot } from "react-dom/client";
+// Apps
+import './_metronic/assets/fonticon/fonticon.css'
+import './_metronic/assets/keenicons/duotone/style.css'
+import './_metronic/assets/keenicons/outline/style.css'
+import './_metronic/assets/keenicons/solid/style.css'
+import './_metronic/assets/sass/style.scss'
+import './_metronic/assets/sass/plugins.scss'
+import './_metronic/assets/sass/style.react.scss'
 
-const root = ReactDOM.createRoot(
-  document.getElementById('root') as HTMLElement
-);
-root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+const queryClient = new QueryClient()
+const container = document.getElementById('root')
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
+if (container) {
+  createRoot(container).render(
+        <AuthProvider>
+          <QueryClientProvider client={queryClient}>
+            <BrowserRouter>
+              <AppRoutes />
+              <Toster />
+            </BrowserRouter>
+          </QueryClientProvider>
+        </AuthProvider>
+  );
+}
+
